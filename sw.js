@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'bugtrace-shell-v0.4.0-r4';
+const CACHE_NAME = 'bugtrace-shell-v0.4.0-r5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -66,6 +66,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 

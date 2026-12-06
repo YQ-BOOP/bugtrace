@@ -27,7 +27,7 @@ const pkg = JSON.parse(read('package.json'));
 const manifest = JSON.parse(read('manifest.webmanifest'));
 
 [
-  'index.html', 'styles.css', 'scanner.js', 'app.js', 'server.js', 'sw.js',
+  'index.html', 'styles.css', 'scanner.js', 'app.js', 'server.js', 'sw.js', 'robots.txt', 'sitemap.xml',
   'manifest.webmanifest', 'privacy.html', 'README.md', 'STORE_LISTING.md',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/icon-1024.png', 'icons/bugtrace.ico', 'store/assetlinks.template.json', 'STORE_PUBLISHING.md',
@@ -51,6 +51,9 @@ if (!sw.includes("'./scanner.js'")) failures.push('service worker does not cache
 if (!html.includes('projectInput')) failures.push('index.html is missing project import controls');
 if (!read('app.js').includes('handleProjectFiles')) failures.push('app.js is missing project scanning support');
 if (!read('scanner.js').includes('maskCode')) failures.push('scanner.js is missing string/comment masking');
+if (!html.includes('rel="canonical"')) failures.push('index.html is missing canonical URL');
+if (!html.includes('og:title')) failures.push('index.html is missing Open Graph metadata');
+if (!fs.readdirSync(root).some((name) => /^indexnow-[a-f0-9]{32}\.txt$/.test(name))) failures.push('IndexNow key file is missing');
 
 if (failures.length) {
   console.error(failures.join('\n'));
@@ -58,5 +61,6 @@ if (failures.length) {
 }
 
 console.log(`BugTrace ${pkg.version} checks passed.`);
+
 
 
