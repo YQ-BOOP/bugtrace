@@ -42,13 +42,22 @@ BugTrace 采用本地规则分析，源代码不会上传到服务器。安装�
 
 源代码只在设备本地处理，不上传。应用不包含广告、追踪 SDK 或第三方行为分析。扫描历史仅保存在设备本地。
 
+## 已准备的发布信息
+
+- 公网地址：https://yq-boop.github.io/bugtrace/
+- 隐私政策：https://yq-boop.github.io/bugtrace/privacy.html
+- 支持链接：https://github.com/YQ-BOOP/bugtrace/issues
+- 1024×1024 图标：`icons/icon-1024.png`
+- Windows 截图：`screenshots/desktop.png`
+- 手机截图：`screenshots/mobile.png`
+
 ## 发布前需要补充
 
-- 最终 HTTPS 地址
 - 开发者或公司名称
 - 支持邮箱
-- 隐私政策公网 URL
-- Windows / Android 签名证书
-- 各平台应用截图
+- Windows / Android 签名材料
+- Android / Apple 专用尺寸截图
+- Microsoft / Google / Apple 开发者账号
+
 
 

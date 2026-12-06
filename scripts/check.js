@@ -30,7 +30,7 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
   'index.html', 'styles.css', 'scanner.js', 'app.js', 'server.js', 'sw.js',
   'manifest.webmanifest', 'privacy.html', 'README.md', 'STORE_LISTING.md',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png', 'icons/bugtrace.ico',
+  'icons/apple-touch-icon.png', 'icons/icon-1024.png', 'icons/bugtrace.ico', 'store/assetlinks.template.json', 'STORE_PUBLISHING.md',
 ].forEach(requireFile);
 
 ['scanner.js', 'app.js', 'server.js', 'sw.js'].forEach(checkSyntax);
@@ -58,4 +58,5 @@ if (failures.length) {
 }
 
 console.log(`BugTrace ${pkg.version} checks passed.`);
+
 

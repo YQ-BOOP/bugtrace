@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'bugtrace-shell-v0.4.0-r3';
+const CACHE_NAME = 'bugtrace-shell-v0.4.0-r4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-1024.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'
 ];
@@ -65,6 +66,8 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+
 
 
 
