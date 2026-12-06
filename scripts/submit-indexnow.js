@@ -34,3 +34,4 @@ fetch('https://api.indexnow.org/indexnow', {
     console.error(error);
     process.exit(1);
   });
+
