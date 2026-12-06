@@ -2,6 +2,10 @@
 
 BugTrace 是一款面向 JavaScript / TypeScript、Python 和 Java 的本地优先代码缺陷扫描工具。代码只在本机处理，不上传服务器。
 
+- 公网应用：https://yq-boop.github.io/bugtrace/
+- GitHub 仓库：https://github.com/YQ-BOOP/bugtrace
+- 最新发布：https://github.com/YQ-BOOP/bugtrace/releases/tag/v0.4.0
+
 ## 主要功能
 
 - 粘贴代码、导入单个文件或导入整个项目目录
@@ -26,7 +30,7 @@ BugTrace 是一款面向 JavaScript / TypeScript、Python 和 Java 的本地优�
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
 
-安装脚本会：
+安装脚本默认把桌面和开始菜单入口指向公网 HTTPS 版本，后续 Pages 更新会自动生效。安装脚本会：
 
 - 把程序复制到 `%LOCALAPPDATA%\Programs\BugTrace`
 - 创建桌面快捷方式
@@ -109,6 +113,7 @@ npx vercel --prod
 ## 当前边界
 
 规则引擎仍然是行级启发式扫描，不是完整 AST 或跨文件数据流分析。它可以发现明显风险，但不能替代 Semgrep、ESLint、Bandit、CodeQL、单元测试和人工代码审查。
+
 
 
 

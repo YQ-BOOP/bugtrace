@@ -4,7 +4,7 @@
 
 ## 结论
 
-0.4.0 已从“交互原型”提升为可日常试用的 Beta 版本。综合完成度约 **70 / 100**，适合内部试用和小范围发布；仍不属于可直接提交应用商店的签名正式版。
+0.4.0 已从“交互原型”提升为可日常试用的 Beta 版本。综合完成度约 **80 / 100**，适合内部试用和小范围发布；仍不属于可直接提交应用商店的签名正式版。
 
 ## 本轮补上的主要缺口
 
@@ -41,13 +41,15 @@
 - 桌面入口：`BugTrace.lnk`
 - 开始菜单：`BugTrace.lnk`
 - 卸载入口：`卸载 BugTrace.lnk`
-- 桌面运行方式：Microsoft Edge 独立应用窗口打开本地文件
+- 桌面运行方式：Microsoft Edge 独立应用窗口打开 https://yq-boop.github.io/bugtrace/
 
-## 仍需外部条件才能完成的事项
+## 发布状态与仍需外部条件
 
-### 1. 公网 HTTPS 地址
+### 1. 公网 HTTPS 地址（已完成）
 
-GitHub Pages、Netlify、Vercel 和 Cloudflare Pages 配置已经完成，但当前没有使用你的发布账号，因此尚未产生公网下载地址。
+GitHub Pages 已上线：https://yq-boop.github.io/bugtrace/
+
+GitHub 仓库：https://github.com/YQ-BOOP/bugtrace
 
 ### 2. 代码签名与商店安装包
 
@@ -73,3 +75,5 @@ GitHub Pages、Netlify、Vercel 和 Cloudflare Pages 配置已经完成，但当
 2. 在 Android、iPhone 和 Windows 浏览器上做真实安装回归。
 3. 如需商店上架，购买代码签名证书并准备 MSIX/TWA/iOS 包装。
 4. 后续再接 tree-sitter 或 Semgrep 类引擎，完善跨文件分析。
+
+

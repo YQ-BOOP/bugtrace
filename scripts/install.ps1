@@ -1,5 +1,7 @@
 ﻿param(
-  [switch]$NoStartMenu
+  [switch]$NoStartMenu,
+  [switch]$Local,
+  [string]$AppUrl = 'https://yq-boop.github.io/bugtrace/'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,7 +40,11 @@ Copy-Item -Path (Join-Path $root 'icons\*') -Destination (Join-Path $installDir 
 Copy-Item -Path (Join-Path $root 'screenshots\*') -Destination (Join-Path $installDir 'screenshots') -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'uninstall.ps1') -Destination (Join-Path $installDir 'uninstall.ps1') -Force
 
-$fileUrl = ([System.Uri](Join-Path $installDir 'index.html')).AbsoluteUri
+$fileUrl = if ($Local) {
+  ([System.Uri](Join-Path $installDir 'index.html')).AbsoluteUri
+} else {
+  $AppUrl.TrimEnd('/') + '/'
+}
 $shell = New-Object -ComObject WScript.Shell
 
 $shortcut = $shell.CreateShortcut($desktopShortcut)
@@ -70,3 +76,4 @@ if (-not $NoStartMenu) {
 
 Write-Host "BugTrace installed to $installDir"
 Write-Host "Desktop shortcut: $desktopShortcut"
+
