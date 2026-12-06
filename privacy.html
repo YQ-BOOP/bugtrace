@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>隐私说明 · BugTrace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { overflow: auto; background: #f4f5f6; }
+    .policy-shell { width: min(760px, calc(100% - 32px)); margin: 48px auto; }
+    .policy-card { padding: 36px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .policy-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+    .policy-brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .policy-brand strong { font-size: 16px; }
+    h1 { margin: 28px 0 6px; font-size: 25px; letter-spacing: -0.02em; }
+    .updated { margin: 0 0 28px; color: var(--muted); font-size: 11px; }
+    h2 { margin: 25px 0 8px; font-size: 15px; }
+    p, li { color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
+    ul { padding-left: 20px; }
+    .notice { padding: 12px 14px; border-left: 3px solid var(--blue); background: var(--blue-soft); }
+    .back { display: inline-flex; margin-top: 26px; color: var(--blue); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    @media (max-width: 560px) { .policy-shell { margin: 16px auto; } .policy-card { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <main class="policy-shell">
+    <article class="policy-card">
+      <a class="policy-brand" href="./">
+        <img src="icons/icon-192.png" alt="">
+        <strong>BugTrace</strong>
+      </a>
+      <h1>隐私说明</h1>
+      <p class="updated">最后更新：2026 年 11 月 21 日</p>
+
+      <p class="notice">BugTrace 的代码扫描在设备本地完成。应用不会把用户粘贴或导入的源代码上传到服务器。</p>
+
+      <h2>处理的数据</h2>
+      <ul>
+        <li>用户主动粘贴或选择的代码只用于当前设备上的规则分析。</li>
+        <li>扫描记录保存在浏览器或设备的本地存储中，用于展示历史健康分和扫描时间。</li>
+        <li>用户导出报告时，文件由设备直接生成并保存到用户选择的位置。</li>
+      </ul>
+
+      <h2>不收集的数据</h2>
+      <ul>
+        <li>不收集源代码内容。</li>
+        <li>不收集联系人、位置、相机、麦克风或其他设备权限数据。</li>
+        <li>不包含广告 SDK、用户追踪脚本或第三方行为分析。</li>
+      </ul>
+
+      <h2>网络与托管</h2>
+      <p>应用本身可以离线工作。托管平台可能会按照其公开政策记录常规 HTTP 访问日志，例如请求时间、浏览器类型和 IP 地址；这些日志不包含应用内部处理的源代码。</p>
+
+      <h2>数据删除</h2>
+      <p>用户可以在浏览器设置中清除本站点数据，或卸载已安装的应用，以删除本地扫描历史。应用不维护服务器端用户数据库，因此不存在需要单独申请删除的账号数据。</p>
+
+      <h2>联系方式</h2>
+      <p>如有隐私相关问题，请通过软件发布页提供的联系方式联系发布者。</p>
+
+      <a class="back" href="./">返回 BugTrace</a>
+    </article>
+  </main>
+</body>
+</html>

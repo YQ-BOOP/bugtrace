@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f6">
+  <meta name="description" content="BugTrace 是一款可在手机和电脑上安装的本地代码缺陷扫描工具。">
+  <meta name="color-scheme" content="light">
+  <meta name="application-name" content="BugTrace">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BugTrace">
+  <title>BugTrace 代码缺陷扫描</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <button class="brand" id="brandHome" type="button" aria-label="返回扫描器">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6"></circle>
+          <path d="M16 16l4 4M11 7v3l2 2"></path>
+        </svg>
+        <span class="brand-text">
+          <strong>BugTrace</strong>
+          <small>代码缺陷扫描</small>
+        </span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-button is-active" data-nav="scanner" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 3v4M16 17v4"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>扫描器</span>
+        </button>
+        <button class="nav-button" data-nav="history" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+          <span>扫描历史</span>
+        </button>
+        <button class="nav-button" data-nav="rules" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/></svg>
+          <span>规则与引擎</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="privacy-mark"></span>
+        <p>本地模式</p>
+        <small>代码不会上传到服务器</small>
+        <span class="app-version">v0.4.0 · PWA</span>
+        <a class="footer-link" href="privacy.html">隐私说明</a>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="app-header">
+        <div class="header-copy">
+          <h1 id="workspaceTitle">JavaScript / TypeScript 扫描</h1>
+          <p>检查代码中的安全漏洞、可靠性问题和常见质量风险</p>
+        </div>
+        <div class="header-actions">
+          
+          <button class="button button-secondary install-button" id="installAppBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>
+            <span class="install-label">安装应用</span>
+          </button>
+<button class="button button-secondary" id="exportBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 20h14"/></svg>
+            导出报告
+          </button>
+          <button class="button button-primary" id="scanTopBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+            <span id="scanTopLabel">开始扫描</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="pane editor-pane" aria-labelledby="editorTitle">
+          <header class="pane-header editor-header">
+            <div class="file-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5"/></svg>
+              <h2 id="editorTitle">代码</h2>
+              <span class="file-name" id="fileName">demo.js</span>
+              <span class="status-chip" id="fileState">未扫描</span>
+              <select class="project-file-select" id="projectFileSelect" aria-label="选择项目文件" hidden></select>
+            </div>
+            <div class="pane-tools">
+              <label class="language-field">
+                <span>语言</span>
+                <select id="languageSelect" aria-label="选择代码语言">
+                  <option value="auto">自动识别</option>
+                  <option value="javascript" selected>JavaScript / TypeScript</option>
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                </select>
+              </label>
+              <span class="line-count" id="lineCount">23 行</span>
+              <button class="icon-button" id="clearBtn" type="button" title="清空代码" aria-label="清空代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="editor-shell" id="dropZone">
+            <div class="editor-stage">
+              <pre class="line-gutter" id="lineNumbers" aria-hidden="true"></pre>
+              <textarea id="codeInput" aria-label="待扫描代码" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+              <div class="scan-sweep" id="scanSweep" aria-hidden="true"></div>
+            </div>
+            <div class="drop-overlay" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 20h14"/></svg>
+              <strong>松开文件开始分析</strong>
+              <span>支持 .js .ts .py .java .txt，单个文件不超过 1 MB</span>
+            </div>
+          </div>
+
+          <footer class="editor-footer">
+            <div class="editor-actions">
+              <button class="button button-quiet" id="uploadBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M5 20h14"/></svg>
+                导入文件
+              </button>
+              <input id="fileInput" type="file" accept=".js,.jsx,.ts,.tsx,.py,.java,.txt" hidden>
+              <button class="button button-quiet" id="projectBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>
+                导入项目
+              </button>
+              <input id="projectInput" type="file" webkitdirectory directory multiple hidden>
+              <button class="button button-quiet" id="demoBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M5.6 5.6l2.8 2.8M3 12h4M5.6 18.4l2.8-2.8M12 21v-4M18.4 18.4l-2.8-2.8M21 12h-4M18.4 5.6l-2.8 2.8"/></svg>
+                载入样例
+              </button>
+            </div>
+            <span class="keyboard-hint">Ctrl + Enter</span>
+          </footer>
+        </section>
+
+        <section class="pane results-pane" aria-labelledby="resultsTitle">
+          <header class="pane-header results-header">
+            <div class="results-title-group">
+              <h2 id="resultsTitle">扫描结果</h2>
+              <span class="analysis-state" id="analysisState">
+                <i class="analysis-dot"></i>
+                <span id="analysisStateText">已完成</span>
+              </span>
+            </div>
+          </header>
+
+          <div class="scan-summary">
+            <div class="score-block">
+              <strong id="scoreNumber">--</strong>
+              <span>健康分</span>
+            </div>
+            <div class="summary-copy">
+              <div class="summary-meta">
+                <span class="risk-tag" id="riskTag">等待扫描</span>
+                <span class="scan-time" id="scanTime">—</span>
+              </div>
+              <h3 id="overviewTitle">代码已就绪，等待检查</h3>
+              <p id="overviewCopy">运行扫描后，这里会汇总安全、可靠性和代码质量风险。</p>
+            </div>
+            <div class="summary-counts" aria-label="问题统计">
+              <div class="count-item count-critical"><strong id="criticalCount">0</strong><span>严重</span></div>
+              <div class="count-item count-warning"><strong id="warningCount">0</strong><span>警告</span></div>
+              <div class="count-item count-low"><strong id="lowCount">0</strong><span>建议</span></div>
+              <div class="count-item"><strong id="totalCount">0</strong><span>总计</span></div>
+            </div>
+          </div>
+
+          <div class="results-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="按严重程度筛选">
+              <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" type="button">全部 <span id="allFilterCount">0</span></button>
+              <button class="filter-tab" data-filter="high" role="tab" aria-selected="false" type="button">严重 <span id="highFilterCount">0</span></button>
+              <button class="filter-tab" data-filter="medium" role="tab" aria-selected="false" type="button">警告 <span id="mediumFilterCount">0</span></button>
+              <button class="filter-tab" data-filter="low" role="tab" aria-selected="false" type="button">建议 <span id="lowFilterCount">0</span></button>
+            </div>
+            <span class="sort-label">按风险排序</span>
+          </div>
+
+          <div class="findings-list" id="findingsList" aria-live="polite"></div>
+          <div class="empty-findings" id="emptyFindings" hidden>
+            <strong>当前筛选下没有问题</strong>
+            <span>切换筛选条件，或重新运行扫描。</span>
+          </div>
+
+          <section class="detail-panel" aria-labelledby="detailHeading">
+            <header class="detail-header">
+              <div>
+                <h2 id="detailHeading">问题详情</h2>
+                <span class="detail-rule" id="detailRule">—</span>
+              </div>
+            </header>
+
+            <div class="detail-empty" id="detailEmpty">
+              <strong>选择一条扫描结果</strong>
+              <p>这里会展示风险原因、问题代码和修复示例。</p>
+            </div>
+
+            <div class="detail-content" id="detailContent" hidden>
+              <div class="detail-title-row">
+                <span class="severity-badge" id="detailSeverity">严重</span>
+                <span class="confidence" id="detailConfidence">高置信度</span>
+                <h3 id="detailTitle">问题标题</h3>
+              </div>
+              <p class="detail-description" id="detailDescription"></p>
+
+              <div class="detail-meta">
+                <div><span>位置</span><strong id="detailLocation">demo.js:1</strong></div>
+                <div><span>分类</span><strong id="detailCategory">安全</strong></div>
+                <div><span>规则</span><strong id="detailCwe">CWE-000</strong></div>
+              </div>
+
+              <div class="detail-code-grid">
+                <section>
+                  <div class="detail-section-title">
+                    <span>问题代码</span>
+                    <button class="text-button" id="copyCodeBtn" type="button">复制</button>
+                  </div>
+                  <pre class="code-block code-problem" id="detailCode"></pre>
+                </section>
+                <section>
+                  <div class="detail-section-title"><span>修复建议</span></div>
+                  <pre class="code-block code-fix" id="detailFix"></pre>
+                </section>
+              </div>
+
+              <div class="fix-note" id="detailImpact"></div>
+
+              <div class="detail-actions">
+                <button class="button button-secondary" id="resolveBtn" type="button">标记已处理</button>
+                <button class="button button-secondary" id="copyFixBtn" type="button">复制修复</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-group">
+          <span class="status-item"><i class="status-dot"></i><span id="engineStatus">规则引擎就绪</span></span>
+          <span class="status-separator"></span>
+          <span id="statusMessage">等待输入代码</span>
+        </div>
+        <div class="status-group status-right">
+          <span>本地静态规则</span>
+          <span class="status-separator"></span>
+          <span id="cursorPosition">Ln 1, Col 1</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="auxModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="auxTitle">
+      <header class="modal-header">
+        <div>
+          <h2 id="auxTitle">面板</h2>
+          <span class="modal-kicker" id="auxIndex">BUGTRACE</span>
+        </div>
+        <button class="icon-button" id="modalCloseBtn" type="button" aria-label="关闭面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal-content" id="auxContent"></div>
+    </section>
+  </div>
+
+  <script src="scanner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

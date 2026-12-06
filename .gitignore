@@ -1,0 +1,9 @@
+desktop/
+dist/
+release/site/
+release/BugTrace-PWA-v0.*/
+release/*.zip
+release/SHA256SUMS.txt
+node_modules/
+*.log
+.DS_Store

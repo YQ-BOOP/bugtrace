@@ -1,0 +1,13 @@
+{
+  "name": "bugtrace",
+  "version": "0.4.0",
+  "private": true,
+  "description": "BugTrace local-first code defect scanner",
+  "scripts": {
+    "test": "node tests/scanner.test.js",
+    "check": "node scripts/check.js",
+    "build:site": "node scripts/build-site.js",
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1",
+    "install:app": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1"
+  }
+}
